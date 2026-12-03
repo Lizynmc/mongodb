@@ -153,3 +153,14 @@ db.createCollection("consultas", {
   },
   validationAction: "error",
 });
+
+// 2. ÍNDICES
+
+db.pacientes.createIndex({ cpf: 1 }, { unique: true }); // Q1 + UNIQUE do CPF
+db.pacientes.createIndex({ email: 1 }, { unique: true }); // UNIQUE do e-mail
+db.medicos.createIndex({ crm: 1 }, { unique: true }); // UNIQUE do CRM
+db.medicos.createIndex({ "especialidade.nome": 1, nome: 1 }); // Q8
+db.consultas.createIndex({ "medico._id": 1, dataHora: 1 }); // Q2
+db.consultas.createIndex({ "paciente._id": 1, dataHora: -1 }); // Q3
+db.especialidades.createIndex({ nome: 1 }, { unique: true });
+db.procedimentos.createIndex({ nome: 1 }, { unique: true });
