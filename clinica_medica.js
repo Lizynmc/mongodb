@@ -313,3 +313,233 @@ const procCurativo = db.procedimentos.insertOne({
   descricao: "Limpeza e proteção de ferimento",
   valor: NumberDecimal("40.00"),
 }).insertedId;
+
+// consultas
+const consultaMaria = db.consultas.insertOne({
+  // realizada e paga; usada na consulta Q4
+  dataHora: ISODate("2026-11-10T08:00:00-04:00"),
+  status: "REALIZADA",
+  paciente: {
+    _id: pacMaria,
+    nome: "Maria Oliveira Santos",
+    cpf: "123.456.789-09",
+  },
+  medico: {
+    _id: medAna,
+    nome: "Ana Paula Ribeiro",
+    crm: "CRM-RO 4521",
+    especialidade: "Clínica Geral",
+  },
+  prontuario: {
+    descricao: "Paciente relata cansaço e dor de cabeça há uma semana.",
+    diagnostico: "Suspeita de anemia leve.",
+    prescricao: "Dieta rica em ferro e retorno com o resultado do hemograma.",
+  },
+  procedimentos: [
+    {
+      _id: procConsultaClinica,
+      nome: "Consulta clínica",
+      qtd: 1,
+      valorUnitario: NumberDecimal("180.00"),
+    },
+    {
+      _id: procHemograma,
+      nome: "Hemograma completo",
+      qtd: 1,
+      valorUnitario: NumberDecimal("35.00"),
+    },
+    {
+      _id: procGlicemia,
+      nome: "Glicemia capilar",
+      qtd: 1,
+      valorUnitario: NumberDecimal("15.00"),
+    },
+  ],
+  valorTotal: NumberDecimal("230.00"),
+  pagamento: {
+    forma: "PIX",
+    valor: NumberDecimal("230.00"),
+    data: ISODate("2026-11-10T08:40:00-04:00"),
+  },
+}).insertedId;
+
+db.consultas.insertMany([
+  {
+    // realizada e paga
+    dataHora: ISODate("2026-11-24T14:00:00-04:00"),
+    status: "REALIZADA",
+    paciente: {
+      _id: pacMaria,
+      nome: "Maria Oliveira Santos",
+      cpf: "123.456.789-09",
+    },
+    medico: {
+      _id: medCarlos,
+      nome: "Carlos Eduardo Lima",
+      crm: "CRM-RO 3876",
+      especialidade: "Cardiologia",
+    },
+    prontuario: {
+      descricao: "Avaliação de rotina por histórico familiar de hipertensão.",
+      diagnostico:
+        "Pressão arterial normal e eletrocardiograma sem alterações.",
+      prescricao: "Manter atividade física e retornar em 12 meses.",
+    },
+    procedimentos: [
+      {
+        _id: procConsultaEsp,
+        nome: "Consulta com especialista",
+        qtd: 1,
+        valorUnitario: NumberDecimal("250.00"),
+      },
+      {
+        _id: procEcg,
+        nome: "Eletrocardiograma",
+        qtd: 1,
+        valorUnitario: NumberDecimal("90.00"),
+      },
+    ],
+    valorTotal: NumberDecimal("340.00"),
+    pagamento: {
+      forma: "CARTAO_CREDITO",
+      valor: NumberDecimal("340.00"),
+      data: ISODate("2026-11-24T14:50:00-04:00"),
+    },
+  },
+  {
+    // realizada e paga
+    dataHora: ISODate("2026-11-24T15:00:00-04:00"),
+    status: "REALIZADA",
+    paciente: { _id: pacJoao, nome: "João Pedro Alves", cpf: "234.567.890-10" },
+    medico: {
+      _id: medCarlos,
+      nome: "Carlos Eduardo Lima",
+      crm: "CRM-RO 3876",
+      especialidade: "Cardiologia",
+    },
+    prontuario: {
+      descricao: "Palpitações ocasionais depois do café.",
+      diagnostico: "Arritmia benigna a acompanhar.",
+      prescricao: "Reduzir a cafeína e retornar em 30 dias.",
+    },
+    procedimentos: [
+      {
+        _id: procConsultaEsp,
+        nome: "Consulta com especialista",
+        qtd: 1,
+        valorUnitario: NumberDecimal("250.00"),
+      },
+    ],
+    valorTotal: NumberDecimal("250.00"),
+    pagamento: {
+      forma: "DINHEIRO",
+      valor: NumberDecimal("250.00"),
+      data: ISODate("2026-11-24T15:40:00-04:00"),
+    },
+  },
+  {
+    // realizada e paga, com quantidade 2 em um procedimento
+    dataHora: ISODate("2026-11-18T09:30:00-04:00"),
+    status: "REALIZADA",
+    paciente: {
+      _id: pacLuana,
+      nome: "Luana Ferreira Costa",
+      cpf: "345.678.901-21",
+    },
+    medico: {
+      _id: medFernanda,
+      nome: "Fernanda Souza Prado",
+      crm: "CRM-RO 5102",
+      especialidade: "Pediatria",
+    },
+    prontuario: {
+      descricao: "Corte superficial no joelho após queda.",
+      diagnostico: "Ferimento superficial sem sinais de infecção.",
+      prescricao: "Troca do curativo em casa por 5 dias.",
+    },
+    procedimentos: [
+      {
+        _id: procConsultaClinica,
+        nome: "Consulta clínica",
+        qtd: 1,
+        valorUnitario: NumberDecimal("180.00"),
+      },
+      {
+        _id: procCurativo,
+        nome: "Curativo simples",
+        qtd: 2,
+        valorUnitario: NumberDecimal("40.00"),
+      },
+    ],
+    valorTotal: NumberDecimal("260.00"),
+    pagamento: {
+      forma: "CARTAO_DEBITO",
+      valor: NumberDecimal("260.00"),
+      data: ISODate("2026-11-18T10:10:00-04:00"),
+    },
+  },
+  {
+    // cancelada
+    dataHora: ISODate("2026-11-27T16:00:00-04:00"),
+    status: "CANCELADA",
+    paciente: {
+      _id: pacJuliana,
+      nome: "Juliana Martins Rocha",
+      cpf: "567.890.123-43",
+    },
+    medico: {
+      _id: medMarcos,
+      nome: "Marcos Vinícius Rocha",
+      crm: "CRM-RO 2967",
+      especialidade: "Cardiologia",
+    },
+  },
+  {
+    // agendada
+    dataHora: ISODate("2026-12-03T08:00:00-04:00"),
+    status: "AGENDADA",
+    paciente: {
+      _id: pacRoberto,
+      nome: "Roberto Carlos Mendes",
+      cpf: "456.789.012-32",
+    },
+    medico: {
+      _id: medAna,
+      nome: "Ana Paula Ribeiro",
+      crm: "CRM-RO 4521",
+      especialidade: "Clínica Geral",
+    },
+  },
+  {
+    // agendada
+    dataHora: ISODate("2026-12-03T09:00:00-04:00"),
+    status: "AGENDADA",
+    paciente: {
+      _id: pacJuliana,
+      nome: "Juliana Martins Rocha",
+      cpf: "567.890.123-43",
+    },
+    medico: {
+      _id: medAna,
+      nome: "Ana Paula Ribeiro",
+      crm: "CRM-RO 4521",
+      especialidade: "Clínica Geral",
+    },
+  },
+  {
+    // agendada (retorno)
+    dataHora: ISODate("2026-12-03T11:00:00-04:00"),
+    status: "AGENDADA",
+    paciente: {
+      _id: pacMaria,
+      nome: "Maria Oliveira Santos",
+      cpf: "123.456.789-09",
+    },
+    medico: {
+      _id: medAna,
+      nome: "Ana Paula Ribeiro",
+      crm: "CRM-RO 4521",
+      especialidade: "Clínica Geral",
+    },
+  },
+]);
