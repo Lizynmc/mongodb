@@ -543,3 +543,68 @@ db.consultas.insertMany([
     },
   },
 ]);
+
+// 4. OPERAÇÕES DE ESCRITA DO WORKLOAD
+
+// Q5: agendar consulta (o status começa como AGENDADA, como o DEFAULT do MySQL)
+const consultaRoberto = db.consultas.insertOne({
+  dataHora: ISODate("2026-12-01T10:00:00-04:00"),
+  status: "AGENDADA",
+  paciente: {
+    _id: pacRoberto,
+    nome: "Roberto Carlos Mendes",
+    cpf: "456.789.012-32",
+  },
+  medico: {
+    _id: medMarcos,
+    nome: "Marcos Vinícius Rocha",
+    crm: "CRM-RO 2967",
+    especialidade: "Cardiologia",
+  },
+}).insertedId;
+
+// Q6: registrar prontuário e procedimentos ao fim da consulta.
+// O valor unitário é copiado do cadastro e o valorTotal é calculado na escrita
+// (1 x 250,00 + 1 x 90,00 = 340,00).
+db.consultas.updateOne(
+  { _id: consultaRoberto },
+  {
+    $set: {
+      status: "REALIZADA",
+      prontuario: {
+        descricao: "Check-up cardiológico de rotina.",
+        diagnostico: "Sem alterações.",
+        prescricao: "Retornar em 12 meses.",
+      },
+      procedimentos: [
+        {
+          _id: procConsultaEsp,
+          nome: "Consulta com especialista",
+          qtd: 1,
+          valorUnitario: NumberDecimal("250.00"),
+        },
+        {
+          _id: procEcg,
+          nome: "Eletrocardiograma",
+          qtd: 1,
+          valorUnitario: NumberDecimal("90.00"),
+        },
+      ],
+      valorTotal: NumberDecimal("340.00"),
+    },
+  },
+);
+
+// Q7: registrar pagamento (o valor é igual ao valorTotal da consulta)
+db.consultas.updateOne(
+  { _id: consultaRoberto },
+  {
+    $set: {
+      pagamento: {
+        forma: "PIX",
+        valor: NumberDecimal("340.00"),
+        data: ISODate("2026-12-01T10:45:00-04:00"),
+      },
+    },
+  },
+);
