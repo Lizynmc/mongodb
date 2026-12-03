@@ -678,3 +678,64 @@ db.medicos
     { nome: 1, crm: 1, telefone: 1, _id: 0 },
   )
   .sort({ nome: 1 });
+
+// 6. OUTRAS CONSULTAS
+
+// Q10: faturamento de novembro/2026 por forma de pagamento
+db.consultas.aggregate([
+  {
+    $match: {
+      "pagamento.data": {
+        $gte: ISODate("2026-11-01T00:00:00-04:00"),
+        $lt: ISODate("2026-12-01T00:00:00-04:00"),
+      },
+    },
+  },
+  {
+    $group: {
+      _id: "$pagamento.forma",
+      qtd: { $sum: 1 },
+      total: { $sum: "$pagamento.valor" },
+    },
+  },
+  { $sort: { total: -1 } },
+]);
+
+db.consultas.aggregate([
+  { $match: { status: "REALIZADA" } },
+  { $unwind: "$procedimentos" },
+  {
+    $group: {
+      _id: {
+        consulta: "$_id",
+        paciente: "$paciente.nome",
+        valorTotal: "$valorTotal",
+        valorPago: "$pagamento.valor",
+      },
+      somaProcedimentos: {
+        $sum: {
+          $multiply: ["$procedimentos.qtd", "$procedimentos.valorUnitario"],
+        },
+      },
+    },
+  },
+  { $sort: { "_id.paciente": 1 } },
+]);
+
+// Q11 conferido: o cadastro mudou para 40,00, mas a consulta de 10/11 guarda 35,00
+db.procedimentos.find({ _id: procHemograma }, { nome: 1, valor: 1, _id: 0 });
+db.consultas.find(
+  { "procedimentos._id": procHemograma },
+  { dataHora: 1, procedimentos: 1, _id: 0 },
+);
+
+db.consultas
+  .find({
+    "medico._id": medAna,
+    dataHora: {
+      $gte: ISODate("2026-12-03T00:00:00-04:00"),
+      $lt: ISODate("2026-12-04T00:00:00-04:00"),
+    },
+  })
+  .sort({ dataHora: 1 })
+  .explain("executionStats");
