@@ -608,3 +608,28 @@ db.consultas.updateOne(
     },
   },
 );
+
+// Q9: alterar paciente. O telefone e o e-mail não são copiados em outras coleções,
+// então basta um update.
+db.pacientes.updateOne(
+  { cpf: "456.789.012-32" },
+  { $set: { telefone: "(69) 98444-0000", email: "roberto.mendes@email.com" } },
+);
+
+// Q9: alterar o nome de uma paciente.
+
+db.pacientes.updateOne(
+  { _id: pacJuliana },
+  { $set: { nome: "Juliana Martins Rocha Silva" } },
+);
+db.consultas.updateMany(
+  { "paciente._id": pacJuliana },
+  { $set: { "paciente.nome": "Juliana Martins Rocha Silva" } },
+);
+
+// Q11: reajustar o valor de um procedimento. As consultas antigas
+// continuam com o valor da época (valorUnitario = 35,00).
+db.procedimentos.updateOne(
+  { _id: procHemograma },
+  { $set: { valor: NumberDecimal("40.00") } },
+);
