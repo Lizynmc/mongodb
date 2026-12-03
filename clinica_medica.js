@@ -39,3 +39,35 @@ db.createCollection("medicos", {
   },
   validationAction: "error",
 });
+
+db.createCollection("pacientes", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nome", "cpf", "dataNascimento", "email"],
+      properties: {
+        nome: { bsonType: "string" },
+        cpf: {
+          bsonType: "string",
+          pattern: "^[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}$",
+        },
+        dataNascimento: { bsonType: "date" },
+        email: { bsonType: "string" },
+        telefone: { bsonType: "string" },
+        endereco: {
+          bsonType: "object",
+          required: ["logradouro", "numero", "bairro", "cidade", "uf"],
+          properties: {
+            logradouro: { bsonType: "string" },
+            numero: { bsonType: "string" },
+            bairro: { bsonType: "string" },
+            cidade: { bsonType: "string" },
+            uf: { bsonType: "string", pattern: "^[A-Z]{2}$" },
+            cep: { bsonType: "string", pattern: "^[0-9]{5}-[0-9]{3}$" },
+          },
+        },
+      },
+    },
+  },
+  validationAction: "error",
+});
