@@ -281,3 +281,35 @@ const pacJuliana = db.pacientes.insertOne({
     cep: "76980-000",
   },
 }).insertedId;
+
+// procedimentos
+const procConsultaClinica = db.procedimentos.insertOne({
+  nome: "Consulta clínica",
+  descricao: "Avaliação médica em consultório",
+  valor: NumberDecimal("180.00"),
+}).insertedId;
+const procConsultaEsp = db.procedimentos.insertOne({
+  nome: "Consulta com especialista",
+  descricao: "Avaliação por médico especialista",
+  valor: NumberDecimal("250.00"),
+}).insertedId;
+const procEcg = db.procedimentos.insertOne({
+  nome: "Eletrocardiograma",
+  descricao: "Exame da atividade elétrica do coração",
+  valor: NumberDecimal("90.00"),
+}).insertedId;
+const procHemograma = db.procedimentos.insertOne({
+  nome: "Hemograma completo",
+  descricao: "Exame de sangue",
+  valor: NumberDecimal("35.00"),
+}).insertedId;
+const procGlicemia = db.procedimentos.insertOne({
+  nome: "Glicemia capilar",
+  descricao: "Medição da glicose no sangue",
+  valor: NumberDecimal("15.00"),
+}).insertedId;
+const procCurativo = db.procedimentos.insertOne({
+  nome: "Curativo simples",
+  descricao: "Limpeza e proteção de ferimento",
+  valor: NumberDecimal("40.00"),
+}).insertedId;
