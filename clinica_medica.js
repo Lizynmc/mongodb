@@ -633,3 +633,48 @@ db.procedimentos.updateOne(
   { _id: procHemograma },
   { $set: { valor: NumberDecimal("40.00") } },
 );
+
+// 5. AS 5 CONSULTAS PRINCIPAIS (leituras mais frequentes do workload)
+
+// Q1: buscar paciente pelo CPF
+db.pacientes.findOne({ cpf: "123.456.789-09" });
+
+// Q2: agenda do dia de um médico (Dra. Ana Paula Ribeiro em 03/12/2026)
+db.consultas
+  .find(
+    {
+      "medico._id": medAna,
+      dataHora: {
+        $gte: ISODate("2026-12-03T00:00:00-04:00"),
+        $lt: ISODate("2026-12-04T00:00:00-04:00"),
+      },
+    },
+    { dataHora: 1, "paciente.nome": 1, "paciente.cpf": 1, status: 1, _id: 0 },
+  )
+  .sort({ dataHora: 1 });
+
+// Q3: histórico de consultas do paciente (Maria Oliveira Santos)
+db.consultas
+  .find(
+    { "paciente._id": pacMaria },
+    {
+      dataHora: 1,
+      status: 1,
+      "medico.nome": 1,
+      "medico.especialidade": 1,
+      prontuario: 1,
+      _id: 0,
+    },
+  )
+  .sort({ dataHora: -1 });
+
+// Q4: exibir uma consulta completa
+db.consultas.findOne({ _id: consultaMaria });
+
+// Q8: médicos de uma especialidade (Cardiologia)
+db.medicos
+  .find(
+    { "especialidade.nome": "Cardiologia" },
+    { nome: 1, crm: 1, telefone: 1, _id: 0 },
+  )
+  .sort({ nome: 1 });
