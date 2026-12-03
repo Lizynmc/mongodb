@@ -71,3 +71,18 @@ db.createCollection("pacientes", {
   },
   validationAction: "error",
 });
+
+db.createCollection("procedimentos", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nome", "valor"],
+      properties: {
+        nome: { bsonType: "string" },
+        descricao: { bsonType: "string" },
+        valor: { bsonType: "decimal", minimum: 0 },
+      },
+    },
+  },
+  validationAction: "error",
+});
