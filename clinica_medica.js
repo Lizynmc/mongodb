@@ -164,3 +164,52 @@ db.consultas.createIndex({ "medico._id": 1, dataHora: 1 }); // Q2
 db.consultas.createIndex({ "paciente._id": 1, dataHora: -1 }); // Q3
 db.especialidades.createIndex({ nome: 1 }, { unique: true });
 db.procedimentos.createIndex({ nome: 1 }, { unique: true });
+
+// 3. INSERTS DE EXEMPLO
+
+// especialidades
+const espClinica = db.especialidades.insertOne({
+  nome: "Clínica Geral",
+  descricao: "Atendimento clínico geral de adultos",
+}).insertedId;
+const espCardio = db.especialidades.insertOne({
+  nome: "Cardiologia",
+  descricao: "Doenças do coração e da circulação",
+}).insertedId;
+const espPediatria = db.especialidades.insertOne({
+  nome: "Pediatria",
+  descricao: "Atendimento de crianças e adolescentes",
+}).insertedId;
+const espDermato = db.especialidades.insertOne({
+  nome: "Dermatologia",
+  descricao: "Doenças da pele, cabelos e unhas",
+}).insertedId;
+
+// medicos
+const medAna = db.medicos.insertOne({
+  nome: "Ana Paula Ribeiro",
+  crm: "CRM-RO 4521",
+  telefone: "(69) 99901-1001",
+  email: "ana.ribeiro@clinica.com",
+  especialidade: { _id: espClinica, nome: "Clínica Geral" },
+}).insertedId;
+const medCarlos = db.medicos.insertOne({
+  nome: "Carlos Eduardo Lima",
+  crm: "CRM-RO 3876",
+  telefone: "(69) 99901-1002",
+  email: "carlos.lima@clinica.com",
+  especialidade: { _id: espCardio, nome: "Cardiologia" },
+}).insertedId;
+const medFernanda = db.medicos.insertOne({
+  nome: "Fernanda Souza Prado",
+  crm: "CRM-RO 5102",
+  telefone: "(69) 99901-1003",
+  especialidade: { _id: espPediatria, nome: "Pediatria" },
+}).insertedId;
+const medMarcos = db.medicos.insertOne({
+  nome: "Marcos Vinícius Rocha",
+  crm: "CRM-RO 2967",
+  telefone: "(69) 99901-1004",
+  email: "marcos.rocha@clinica.com",
+  especialidade: { _id: espCardio, nome: "Cardiologia" },
+}).insertedId;
