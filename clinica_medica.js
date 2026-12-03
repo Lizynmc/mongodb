@@ -86,3 +86,70 @@ db.createCollection("procedimentos", {
   },
   validationAction: "error",
 });
+
+db.createCollection("consultas", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["dataHora", "status", "paciente", "medico"],
+      properties: {
+        dataHora: { bsonType: "date" },
+        status: { enum: ["AGENDADA", "REALIZADA", "CANCELADA"] },
+        paciente: {
+          bsonType: "object",
+          required: ["_id", "nome", "cpf"],
+          properties: {
+            _id: { bsonType: "objectId" },
+            nome: { bsonType: "string" },
+            cpf: { bsonType: "string" },
+          },
+        },
+        medico: {
+          bsonType: "object",
+          required: ["_id", "nome", "crm", "especialidade"],
+          properties: {
+            _id: { bsonType: "objectId" },
+            nome: { bsonType: "string" },
+            crm: { bsonType: "string" },
+            especialidade: { bsonType: "string" },
+          },
+        },
+        prontuario: {
+          bsonType: "object",
+          properties: {
+            descricao: { bsonType: "string" },
+            diagnostico: { bsonType: "string" },
+            prescricao: { bsonType: "string" },
+          },
+        },
+        procedimentos: {
+          bsonType: "array",
+          minItems: 1,
+          items: {
+            bsonType: "object",
+            required: ["_id", "nome", "qtd", "valorUnitario"],
+            properties: {
+              _id: { bsonType: "objectId" },
+              nome: { bsonType: "string" },
+              qtd: { bsonType: "int", minimum: 1 },
+              valorUnitario: { bsonType: "decimal", minimum: 0 },
+            },
+          },
+        },
+        valorTotal: { bsonType: "decimal", minimum: 0 },
+        pagamento: {
+          bsonType: "object",
+          required: ["forma", "valor", "data"],
+          properties: {
+            forma: {
+              enum: ["DINHEIRO", "CARTAO_DEBITO", "CARTAO_CREDITO", "PIX"],
+            },
+            valor: { bsonType: "decimal", minimum: 0 },
+            data: { bsonType: "date" },
+          },
+        },
+      },
+    },
+  },
+  validationAction: "error",
+});
