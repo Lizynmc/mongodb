@@ -213,3 +213,71 @@ const medMarcos = db.medicos.insertOne({
   email: "marcos.rocha@clinica.com",
   especialidade: { _id: espCardio, nome: "Cardiologia" },
 }).insertedId;
+
+// pacientes
+const pacMaria = db.pacientes.insertOne({
+  nome: "Maria Oliveira Santos",
+  cpf: "123.456.789-09",
+  dataNascimento: ISODate("1985-04-12"),
+  email: "maria.santos@email.com",
+  telefone: "(69) 98111-2233",
+  endereco: {
+    logradouro: "Av. Major Amarante",
+    numero: "1200",
+    bairro: "Centro",
+    cidade: "Vilhena",
+    uf: "RO",
+    cep: "76980-000",
+  },
+}).insertedId;
+const pacJoao = db.pacientes.insertOne({
+  nome: "João Pedro Alves",
+  cpf: "234.567.890-10",
+  dataNascimento: ISODate("1979-09-30"),
+  email: "joao.alves@email.com",
+  telefone: "(69) 98222-3344",
+  endereco: {
+    logradouro: "Rua Goiás",
+    numero: "455",
+    bairro: "Jardim América",
+    cidade: "Vilhena",
+    uf: "RO",
+    cep: "76980-000",
+  },
+}).insertedId;
+const pacLuana = db.pacientes.insertOne({
+  nome: "Luana Ferreira Costa",
+  cpf: "345.678.901-21",
+  dataNascimento: ISODate("2018-02-05"),
+  email: "familia.costa@email.com",
+  telefone: "(69) 98333-4455",
+  endereco: {
+    logradouro: "Rua Paraná",
+    numero: "88",
+    bairro: "Centro",
+    cidade: "Vilhena",
+    uf: "RO",
+  },
+}).insertedId;
+const pacRoberto = db.pacientes.insertOne({
+  nome: "Roberto Carlos Mendes",
+  cpf: "456.789.012-32",
+  dataNascimento: ISODate("1962-11-20"),
+  email: "roberto.carlos@email.com",
+  telefone: "(69) 98444-5566", // sem endereço
+}).insertedId;
+const pacJuliana = db.pacientes.insertOne({
+  nome: "Juliana Martins Rocha",
+  cpf: "567.890.123-43",
+  dataNascimento: ISODate("1994-07-15"),
+  email: "juliana.rocha@email.com",
+  telefone: "(69) 98555-6677",
+  endereco: {
+    logradouro: "Av. Brasil",
+    numero: "2301",
+    bairro: "Jardim Eldorado",
+    cidade: "Vilhena",
+    uf: "RO",
+    cep: "76980-000",
+  },
+}).insertedId;
